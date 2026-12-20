@@ -1,6 +1,9 @@
 provider "aws" {
-  region = "eu-central-1"
+  region = "us-east-1"
 }
 resource "aws_lb_listener" "api" {
-  ssl_policy = "ELBSecurityPolicy-TLS13-1-2-2021-06"
+  ssl_policy = "ELBSecurityPolicy-TLS-1-0-2015-04"
+}
+resource "datadog_monitor" "errors" {
+  name = "api errors"
 }
