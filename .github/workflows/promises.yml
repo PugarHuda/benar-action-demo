@@ -1,0 +1,20 @@
+# Every pull request that touches infrastructure is checked against the customer promises on record in Benar.
+# benar.rego is downloaded from the Promises tab in Benar; download it again after a promise changes.
+name: Customer promises
+on:
+  pull_request:
+    paths: ['infra/**', benar.rego]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  security-events: write
+jobs:
+  promises:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: PugarHuda/benar@v1
+        with:
+          files: infra/*.tf
+          sarif: true
