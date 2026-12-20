@@ -1,5 +1,7 @@
 # benar-action-demo
 
+[![Customer promises](https://github.com/PugarHuda/benar-action-demo/actions/workflows/promises.yml/badge.svg)](https://github.com/PugarHuda/benar-action-demo/actions/workflows/promises.yml)
+
 A small example of the [Benar](https://github.com/PugarHuda/benar) GitHub Action on a repository other than Benar's own.
 
 - `benar.rego` is the policy Benar downloads from its Promises tab: the regions, vendors and TLS versions that the sample company Lumen Analytics promised its customers in writing.
